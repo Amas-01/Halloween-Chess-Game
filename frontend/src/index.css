@@ -1,0 +1,312 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto:wght@300;400;500;700&display=swap');
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Creepster', cursive, 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #0a0a15 0%, #1a0033 25%, #2f0854 50%, #4b0082 75%, #6a0dad 100%);
+  color: #ffa500;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(26, 0, 51, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff6b35;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 107, 53, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff8c00;
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ff6b35 rgba(26, 0, 51, 0.3);
+}
+
+/* Selection Styling */
+::selection {
+  background: rgba(255, 107, 53, 0.3);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: rgba(255, 107, 53, 0.3);
+  color: #ffffff;
+}
+
+/* Focus Styles */
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #ff6b35;
+  outline-offset: 2px;
+}
+
+/* Link Styles */
+a {
+  color: #ff8c00;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: #ffa500;
+  text-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+}
+
+/* Button Base Styles */
+button {
+  font-family: 'Creepster', cursive;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  border-radius: 8px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Input Base Styles */
+input,
+textarea,
+select {
+  font-family: 'Roboto', sans-serif;
+  border: 2px solid #ff6b35;
+  border-radius: 8px;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffa500;
+  transition: all 0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 165, 0, 0.5);
+}
+
+/* Loading Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #ff6b35; }
+  50% { text-shadow: 0 0 20px #ff6b35, 0 0 30px #ff8c00; }
+  100% { text-shadow: 0 0 5px #ff6b35; }
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.space-between {
+  justify-content: space-between;
+}
+
+.space-around {
+  justify-content: space-around;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+/* Halloween Theme Specific */
+.halloween-glow {
+  text-shadow: 
+    0 0 10px #ff6b35,
+    0 0 20px #ff6b35,
+    0 0 30px #ff6b35,
+    0 0 40px #ff8c00;
+}
+
+.halloween-border {
+  border: 2px solid #ff6b35;
+  box-shadow: 
+    0 0 10px rgba(255, 107, 53, 0.3),
+    inset 0 0 10px rgba(255, 107, 53, 0.1);
+}
+
+.halloween-bg {
+  background: linear-gradient(135deg, #0a0a15 0%, #1a0033 50%, #2f0854 100%);
+}
+
+.pumpkin-gradient {
+  background: linear-gradient(45deg, #ff6b35, #ff8c00, #ffa500);
+}
+
+.vampire-gradient {
+  background: linear-gradient(45deg, #8b0000, #4b0082, #2f0854);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+  
+  .halloween-glow {
+    text-shadow: 
+      0 0 5px #ff6b35,
+      0 0 10px #ff6b35,
+      0 0 15px #ff8c00;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 12px;
+  }
+  
+  button {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  input,
+  textarea,
+  select {
+    padding: 0.6rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  body {
+    background: #000000;
+    color: #ffffff;
+  }
+  
+  .halloween-border {
+    border-color: #ffffff;
+  }
+  
+  .halloween-glow {
+    text-shadow: 0 0 5px #ffffff;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  /* Already optimized for dark theme */
+}
+
+/* Light Mode Support */
+@media (prefers-color-scheme: light) {
+  body {
+    background: linear-gradient(135deg, #f4e4c1 0%, #e8d5b7 50%, #d4a574 100%);
+    color: #8b4513;
+  }
+  
+  input,
+  textarea,
+  select {
+    background: rgba(255, 255, 255, 0.8);
+    color: #8b4513;
+    border-color: #d4a574;
+  }
+  
+  .halloween-border {
+    border-color: #d4a574;
+  }
+}
