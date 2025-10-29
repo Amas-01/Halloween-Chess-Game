@@ -3,28 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Text } from '@react-three/drei';
 import * as THREE from 'three';
 import { useGameState } from '../../hooks/useGameState';
-
-// Chess piece types
-export enum PieceType {
-  PAWN = 1,
-  KNIGHT = 2,
-  BISHOP = 3,
-  ROOK = 4,
-  QUEEN = 5,
-  KING = 6
-}
-
-// Chess colors
-export enum PieceColor {
-  WHITE = 8,
-  BLACK = 16
-}
-
-interface ChessPiece {
-  type: PieceType;
-  color: PieceColor;
-  position: [number, number, number];
-}
+import { PieceType, PieceColor, ChessPiece } from '../../types/chess';
 
 interface ChessBoardProps {
   onMove?: (from: [number, number], to: [number, number]) => void;

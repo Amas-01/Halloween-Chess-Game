@@ -5,7 +5,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RainbowKitProvider } from '@rainbow-me/rainbowkit';
 import '@rainbow-me/rainbowkit/styles.css';
 import { config } from './wagmi';
+import { initializeProvider } from './utils/providerManager';
 import App from './App';
+
+// Initialize provider conflict resolution
+initializeProvider();
 
 // Create a client
 const queryClient = new QueryClient();

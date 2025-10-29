@@ -27,7 +27,9 @@ const config: HardhatUserConfig = {
     },
   },
   etherscan: {
-    apiKey: process.env.SOMNIA_API_KEY || "",
+    apiKey: {
+      somniaTestnet: process.env.SOMNIA_API_KEY || "",
+    },
     customChains: [
       {
         network: "somniaTestnet",

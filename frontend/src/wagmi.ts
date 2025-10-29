@@ -3,6 +3,36 @@ import { mainnet, polygon, arbitrum, optimism } from 'wagmi/chains';
 import { defineChain } from 'viem';
 import { WALLET_CONNECT_PROJECT_ID } from './config';
 
+// Handle MetaMask provider conflicts
+declare global {
+  interface Window {
+    ethereum?: any;
+  }
+}
+
+// Prevent multiple wallet providers from conflicting
+if (typeof window !== 'undefined' && window.ethereum) {
+  // Store original provider if not already stored
+  if (!window.ethereum.isMetaMask && !window.ethereum._originalProvider) {
+    window.ethereum._originalProvider = window.ethereum;
+  }
+  
+  // Only try to define the property if it's not already defined as non-configurable
+  try {
+    // Check if the property is configurable
+    const descriptor = Object.getOwnPropertyDescriptor(window, 'ethereum');
+    if (!descriptor || descriptor.configurable) {
+      Object.defineProperty(window, 'ethereum', {
+        value: window.ethereum,
+        writable: false,
+        configurable: false
+      });
+    }
+  } catch (error) {
+    console.warn('Could not redefine ethereum property:', error);
+  }
+}
+
 // Somnia Testnet configuration
 export const somniaTestnet = defineChain({
   id: 50312,
@@ -82,10 +112,3 @@ export const addSomniaTestnetToWallet = async (): Promise<void> => {
     throw new Error('Failed to add Somnia Testnet to your wallet');
   }
 };
-
-// Type declaration for window.ethereum (only needed for adding chain)
-declare global {
-  interface Window {
-    ethereum?: any;
-  }
-}
