@@ -221,9 +221,9 @@ halloween-chess/
 ## 🌐 Network Configuration
 
 ### Somnia Testnet
-- **Chain ID**: 50311
+- **Chain ID**: 50312
 - **RPC URL**: https://dream-rpc.somnia.network
-- **Explorer**: https://explorer.somnia.network
+- **Explorer**: https://shannon-explorer.somnia.network/
 - **Currency**: ETH
 - **Block Time**: ~3 seconds
 
@@ -246,12 +246,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Wagmi**: For seamless Web3 integration
 - **Somnia Network**: For providing the blockchain infrastructure
 - **React Community**: For the amazing React ecosystem
-
-## 📞 Support
-
-- **Discord**: [Join our community](https://discord.gg/halloween-chess)
-- **Twitter**: [@HalloweenChess](https://twitter.com/halloweenchess)
-- **GitHub Issues**: [Report bugs](https://github.com/your-username/halloween-chess/issues)
 
 ## 🎃 Happy Halloween Gaming!
 
